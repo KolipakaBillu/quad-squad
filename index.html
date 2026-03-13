@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <title>Senior Med Minder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="root">
+        <!-- Sticky Header -->
+        <header id="app-header">
+            <div class="header-top">
+                <div class="header-left">
+                    <span class="header-emoji">💊</span>
+                    <span class="header-title">Med Minder</span>
+                </div>
+                <div class="header-right">
+                    <div class="header-time">🕐 <span id="live-clock">--:-- --</span></div>
+                    <div class="header-date" id="live-date">---, --- --</div>
+                </div>
+            </div>
+            <nav class="header-nav" id="top-nav">
+                <button class="nav-tab active" data-page="dashboard" onclick="switchPage('dashboard')">
+                    <span class="nav-tab-emoji">🏠</span>Dashboard
+                </button>
+                <button class="nav-tab" data-page="medicines" onclick="switchPage('medicines')">
+                    <span class="nav-tab-emoji">💊</span>Medicines
+                </button>
+                <button class="nav-tab" data-page="schedules" onclick="switchPage('schedules')">
+                    <span class="nav-tab-emoji">📅</span>Schedules
+                </button>
+                <button class="nav-tab" data-page="profile" onclick="switchPage('profile')">
+                    <span class="nav-tab-emoji">👤</span>Profile
+                </button>
+            </nav>
+        </header>
+
+        <!-- Main Content Area with Scrollbar -->
+        <main id="main-content">
+            <!-- ===================== DASHBOARD PAGE ===================== -->
+            <section id="page-dashboard" class="page active">
+                <div class="page-content">
+                    <h1 class="greeting" id="greeting-text">Good morning, John! 👋</h1>
+                    <p class="date-subtitle" id="date-subtitle">Friday, March 13th, 2026</p>
+
+                    <div class="stats-grid">
+                        <div class="stat-card stat-total">
+                            <div class="stat-number" id="stat-total">0</div>
+                            <div class="stat-label">💊 TOTAL</div>
+                        </div>
+                        <div class="stat-card stat-taken">
+                            <div class="stat-number" id="stat-taken">0</div>
+                            <div class="stat-label">✅ TAKEN</div>
+                        </div>
+                        <div class="stat-card stat-pending">
+                            <div class="stat-number" id="stat-pending">0</div>
+                            <div class="stat-label">⏳ PENDING</div>
+                        </div>
+                        <div class="stat-card stat-missed">
+                            <div class="stat-number" id="stat-missed">0</div>
+                            <div class="stat-label">❌ MISSED</div>
+                        </div>
+                    </div>
+
+                    <!-- Late Schedule Alerts -->
+                    <div id="late-alerts" class="late-alerts-container"></div>
+
+                    <!-- Today's Schedule on Dashboard -->
+                    <div class="dashboard-schedule" id="dashboard-schedule">
+                        <h2 class="section-title">📋 Today's Schedule</h2>
+                        <div id="dashboard-schedule-list" class="schedule-list-dashboard"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== MEDICINES PAGE ===================== -->
+            <section id="page-medicines" class="page">
+                <div class="page-content">
+                    <div class="page-header-row">
+                        <h1 class="page-title">💊 My Medicines</h1>
+                        <button class="btn-primary" onclick="openAddMedicineModal()">+ Add Medicine</button>
+                    </div>
+                    <div id="medicines-list" class="medicines-list">
+                        <div class="empty-state" id="empty-medicines">
+                            <div class="empty-state-emoji">💊</div>
+                            <h3>No medicines yet.</h3>
+                            <p>Tap "Add Medicine" to get started.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== SCHEDULES PAGE ===================== -->
+            <section id="page-schedules" class="page">
+                <div class="page-content">
+                    <div class="page-header-row">
+                        <h1 class="page-title">📅 My Schedules</h1>
+                        <button class="btn-primary" onclick="openAddScheduleModal()">+ Add Schedule</button>
+                    </div>
+                    <div id="schedules-list" class="schedules-list">
+                        <div class="empty-state" id="empty-schedules">
+                            <div class="empty-state-emoji">📅</div>
+                            <h3>No schedules yet.</h3>
+                            <p>Tap "Add Schedule" to create one.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== PROFILE PAGE ===================== -->
+            <section id="page-profile" class="page">
+                <div class="page-content">
+                    <h1 class="page-title">👤 Profile</h1>
+                    <div class="profile-card">
+                        <div class="profile-avatar">👤</div>
+                        <div class="profile-info">
+                            <h2 id="profile-name">John</h2>
+                            <p class="profile-subtitle">Patient</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-section">
+                        <h3 class="profile-section-title">Personal Information</h3>
+                        <div class="profile-field">
+                            <label>Full Name</label>
+                            <input type="text" id="profile-fullname" value="John" placeholder="Enter your name" onchange="saveProfile()">
+                        </div>
+                        <div class="profile-field">
+                            <label>Age</label>
+                            <input type="number" id="profile-age" value="65" placeholder="Enter your age" onchange="saveProfile()">
+                        </div>
+                        <div class="profile-field">
+                            <label>Emergency Contact</label>
+                            <input type="tel" id="profile-emergency" placeholder="Enter phone number" onchange="saveProfile()">
+                        </div>
+                    </div>
+
+                    <div class="profile-section">
+                        <h3 class="profile-section-title">App Settings</h3>
+                        <div class="profile-field toggle-field">
+                            <label>Enable Notifications</label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="profile-notifications" checked onchange="saveProfile()">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="profile-field toggle-field">
+                            <label>Sound Alerts</label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="profile-sound" checked onchange="saveProfile()">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav id="bottom-nav">
+            <button class="bottom-tab active" data-page="dashboard" onclick="switchPage('dashboard')">
+                <span class="bottom-tab-icon">🏠</span>
+                <span class="bottom-tab-label">DASHBOARD</span>
+            </button>
+            <button class="bottom-tab" data-page="medicines" onclick="switchPage('medicines')">
+                <span class="bottom-tab-icon">💊</span>
+                <span class="bottom-tab-label">MEDICINES</span>
+            </button>
+            <button class="bottom-tab" data-page="schedules" onclick="switchPage('schedules')">
+                <span class="bottom-tab-icon">📅</span>
+                <span class="bottom-tab-label">SCHEDULES</span>
+            </button>
+            <button class="bottom-tab" data-page="profile" onclick="switchPage('profile')">
+                <span class="bottom-tab-icon">👤</span>
+                <span class="bottom-tab-label">PROFILE</span>
+            </button>
+        </nav>
+
+        <!-- ===================== ADD MEDICINE MODAL ===================== -->
+        <div id="add-medicine-modal" class="modal-overlay" style="display:none;">
+            <div class="modal-container">
+                <div class="modal-header">
+                    <h2>Add Medicine</h2>
+                    <button class="modal-close" onclick="closeAddMedicineModal()">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-section-title">💊 Medicine Details</div>
+                    <div class="form-group">
+                        <label class="form-label">Medicine Name</label>
+                        <input type="text" id="med-name" class="form-input" placeholder="e.g. Lisinopril">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Dosage</label>
+                        <input type="text" id="med-dosage" class="form-input" placeholder="e.g. 10mg">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Instructions (Optional)</label>
+                        <input type="text" id="med-instructions" class="form-input" placeholder="e.g. Take with food">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Pill Count</label>
+                        <input type="number" id="med-pillcount" class="form-input" placeholder="e.g. 30">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Expiry Date (Optional)</label>
+                        <input type="date" id="med-expiry" class="form-input">
+                    </div>
+                    <button class="btn-primary btn-full" onclick="addMedicine()">Add Medicine</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================== ADD SCHEDULE MODAL ===================== -->
+        <div id="add-schedule-modal" class="modal-overlay" style="display:none;">
+            <div class="modal-container">
+                <div class="modal-header">
+                    <h2>Add Schedule</h2>
+                    <button class="modal-close" onclick="closeAddScheduleModal()">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-section-title">⏰ Schedule Details</div>
+                    <div class="form-group">
+                        <label class="form-label">Select Medicine</label>
+                        <select id="sched-medicine" class="form-input">
+                            <option value="">-- Choose a medicine --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Time</label>
+                        <input type="time" id="sched-time" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Frequency</label>
+                        <select id="sched-frequency" class="form-input">
+                            <option value="daily">Daily</option>
+                            <option value="twice">Twice Daily</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="asneeded">As Needed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Notes (Optional)</label>
+                        <input type="text" id="sched-notes" class="form-input" placeholder="e.g. After breakfast">
+                    </div>
+                    <button class="btn-primary btn-full" onclick="addSchedule()">Add Schedule</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification Container -->
+        <div id="toast-container" class="toast-container"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
